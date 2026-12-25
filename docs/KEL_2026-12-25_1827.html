@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KEL — Swing Trade Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 28px; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 22px 26px; border-radius: 12px; border: 1px solid #334155; }
+  .title h1 { margin: 0; font-size: 26px; color: #f8fafc; }
+  .title p { margin: 4px 0 0; color: #94a3b8; font-size: 13px; }
+  .badge { background: #ca8a04; color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+  .warn { background: #422006; color: #fde68a; border: 1px solid #ca8a04; padding: 12px 16px; border-radius: 10px; margin-top: 14px; font-size: 13px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .kpi { background: #1e293b; padding: 16px; border-radius: 10px; border: 1px solid #334155; }
+  .kpi .label { font-size: 11px; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.6px; }
+  .kpi .val { font-size: 22px; font-weight: 700; margin-top: 6px; color: #f8fafc; }
+  .card { background: #1e293b; padding: 20px 22px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 14px; font-size: 16px; color: #38bdf8; }
+  .opinion { border-left: 4px solid #ca8a04; background: #172033; line-height: 1.6; font-size: 14.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #334155; }
+  th { color: #94a3b8; font-size: 12px; text-transform: uppercase; }
+  .pos { color: #4ade80; font-weight: 600; }
+  .neg { color: #f87171; font-weight: 600; }
+  .neu { color: #facc15; font-weight: 600; }
+  .src { color: #38bdf8; white-space: nowrap; font-size: 12px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+  .footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="title">
+      <h1>KEL — K-Electric Limited</h1>
+      <p>Symbol: KEL.KA &nbsp;|&nbsp; Sector: N/A &nbsp;|&nbsp; Bar Date: 2026-12-25 &nbsp;|&nbsp; Quote: 5.35 PKR (PSX_DPS_HTML) &nbsp;|&nbsp; Source: PSX_DPS_HTML</p>
+    </div>
+    <div class="badge">HOLD / WAIT FOR CONFIRMATION</div>
+  </div>
+  
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Active Price</div><div class="val">5.35 PKR</div></div>
+    <div class="kpi"><div class="label">Composite Score</div><div class="val">45.4 / 100</div></div>
+    <div class="kpi"><div class="label">Tech / Fund / News</div><div class="val" style="font-size:17px;">20 / 15 / 10</div></div>
+    <div class="kpi"><div class="label">Risk / Reward (TP1)</div><div class="val">1:2.17</div></div>
+  </div>
+
+  <div class="card opinion">
+    <h2>Analyst Opinion</h2>
+    <p style="margin:0;">Technically, the stock is trading below its short-term 20-day EMA, on muted volume (0.64x avg), while momentum is still cooling (negative MACD histogram) (RSI 27.4). Filtered news sentiment is broadly neutral (10.4/20). Mixed setup; wait for a reclaim above 5.62 (EMA20) or a pullback test near 5.28 (S2).</p>
+  </div>
+
+  <div class="card">
+    <h2>Actionable Trade Plan</h2>
+    <table>
+      <tr><th>Metric</th><th>Value</th><th>Notes</th></tr>
+      <tr><td><b>Buy / Entry Zone</b></td><td>5.22 – 5.35 PKR</td><td>Scale in toward lower end of zone</td></tr>
+      <tr><td><b>Stop-Loss</b></td><td class="neg">5.03 PKR (-3.7%)</td><td>Below S2 (5.28) / ATR buffer</td></tr>
+      <tr><td><b>Target 1 (TP1)</b></td><td class="pos">5.64 PKR (+8.0%)</td><td>R:R = 1:2.17</td></tr>
+      <tr><td><b>Target 2 (TP2)</b></td><td class="pos">5.99 PKR (+14.7%)</td><td>R:R = 1:3.98</td></tr>
+      <tr><td><b>Key Supports / Resistances</b></td><td colspan="2">S1: 5.32 &nbsp;|&nbsp; S2: 5.28 &nbsp;&nbsp;&bull;&nbsp;&nbsp; R1: 5.50 &nbsp;|&nbsp; R2: 5.99</td></tr>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Technicals</h2>
+      <table>
+        <tr><td>RSI (14)</td><td><b>27.4</b></td></tr>
+        <tr><td>ATR (14)</td><td><b>0.16</b></td></tr>
+        <tr><td>Volume Ratio</td><td><b>0.64x</b></td></tr>
+        <tr><td>EMA 20 / 50</td><td><b>5.62 / 5.88</b></td></tr>
+        <tr><td>MACD Hist</td><td><b>-0.030</b></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Fundamentals</h2>
+      <table>
+        <tr><td>P/E Ratio</td><td><b>N/A</b></td></tr>
+        <tr><td>P/B Ratio</td><td><b>1.25</b></td></tr>
+        <tr><td>Dividend Yield</td><td><b>N/A</b></td></tr>
+        <tr><td>Earnings Growth</td><td><b>N/A</b></td></tr>
+        <tr><td>Debt / Equity</td><td><b>N/A</b></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Key Signals & Recent Earnings</h2>
+    <ul><li>Price below EMA20 (short-term weakness)</li><li>RSI 27.4 deeply oversold (watch reversal)</li><li>MACD histogram negative (momentum cooling)</li></ul>
+    <p style="margin:12px 0 0; color:#94a3b8; font-size:13px;"><b>Recent Earnings:</b> No recent quarterly data found.</p>
+  </div>
+
+  <div class="card">
+    <h2>Filtered News Sentiment (Stock: +0.00 | Nat: +0.00 | Glob: +0.18)</h2>
+    <table>
+      <tr><th>Source</th><th>Headline</th><th>Score</th></tr>
+      <tr><td class='src'>Business Recorder</td><td>UAE markets subdued as US interest rate expectations weigh</td><td class='pos'>+0.46</td></tr><tr><td class='src'>Business Recorder</td><td>PM Shehbaz pledges to mobilise all national resources to empower youth</td><td class='neu'>+0.00</td></tr><tr><td class='src'>Business Recorder</td><td>China shares lab findings on MERS cases: WHO</td><td class='pos'>+0.30</td></tr><tr><td class='src'>Business Recorder</td><td>Asian markets mixed as US-China trade truce offsets chip tensions</td><td class='neg'>-0.40</td></tr><tr><td class='src'>Business Recorder</td><td>Japan's Nikkei slips as tech shares track declines for US peers</td><td class='pos'>+0.30</td></tr><tr><td class='src'>CNBC Markets</td><td>U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid</td><td class='neg'>-0.59</td></tr><tr><td class='src'>CNBC Markets</td><td>Prediction market odds of Lutnick leaving Commerce fall after Senate hearing</td><td class='neu'>+0.00</td></tr><tr><td class='src'>CNBC Markets</td><td>The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?</td><td class='pos'>+0.46</td></tr><tr><td class='src'>CNBC Markets</td><td>New York Fed President Williams says AI-driven inflation likely will require higher interest rates</td><td class='pos'>+0.46</td></tr>
+    </table>
+  </div>
+  <div class="footer">Generated 2026-12-25 18:27 PKT &bull; Press <b>Ctrl + P</b> &rarr; <b>Save as PDF</b></div>
+</div>
+</body>
+</html>
