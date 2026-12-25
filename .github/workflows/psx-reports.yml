@@ -1,0 +1,64 @@
+name: PSX Reports
+
+on:
+  schedule:
+    - cron: "35 10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Comma-separated PSX tickers"
+        default: "MEBL,FFC,FCCL,KEL,AKGL,DIIL"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run analyzer
+        run: |
+          python - <<'EOF'
+          import os, glob, shutil
+          from stock_analyzer import run_analysis
+
+          raw = os.environ.get("TICKERS_INPUT", "MEBL,FFC,FCCL,KEL,AKGL,DIIL")
+          tickers = [t.strip().upper() for t in raw.split(",") if t.strip()]
+          for t in tickers:
+              try:
+                  run_analysis(t, market="PSX", no_open=True)
+              except Exception as e:
+                  print(f"Skip {t}: {e}")
+
+          os.makedirs("docs", exist_ok=True)
+          for f in glob.glob("reports/*.html"):
+              shutil.copy2(f, os.path.join("docs", os.path.basename(f)))
+
+          files = sorted(os.listdir("docs"), reverse=True)
+          html_files = [f for f in files if f.endswith(".html") and f != "index.html"]
+          items = "\n".join(f'<li><a href="{f}">{f}</a></li>' for f in html_files)
+          with open("docs/index.html", "w", encoding="utf-8") as out:
+              out.write(
+                  "<!doctype html><meta name='viewport' content='width=device-width,initial-scale=1'>"
+                  "<style>body{font-family:system-ui;background:#0f172a;color:#e2e8f0;padding:20px}"
+                  "a{color:#38bdf8;text-decoration:none}li{margin:10px 0}</style>"
+                  f"<h2>PSX Reports</h2><ul>{items}</ul>"
+              )
+          EOF
+        env:
+          TICKERS_INPUT: ${{ github.event.inputs.tickers || 'MEBL,FFC,FCCL,KEL,AKGL,DIIL' }}
+
+      - name: Commit reports to docs/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --staged --quiet || (git commit -m "Update PSX reports" && git push)

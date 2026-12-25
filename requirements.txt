@@ -1,0 +1,9 @@
+numpy
+pandas
+requests
+yfinance
+feedparser
+vaderSentiment
+rich
+fastapi
+uvicorn
